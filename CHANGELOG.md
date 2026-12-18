@@ -567,3 +567,12 @@ k_assets generator (`ssl_cli generate k_assets.dart` with and without `--t`):
   themed asset exists (no unused-element warning).
 - Both generators share a new recursive `AssetScanner`; enum values are sorted
   by path, and `k_assets.dart` is flushed to disk before the command exits.
+
+## 4.1.0
+
+- **New:** `ssl_cli create` option **5 – Lean Clean Architecture + Bloc**: a small core
+  (get_it DI, errors + `handleException`, `UseCase`, dio `ApiClient`, sqflite
+  `AppDatabase`, validators, `navigatorKey`) with no extra setup.
+- **New:** `ssl_cli module` option **4 – Lean feature**: CRUD + search with Bloc, page and
+  Bloc test. Data source: local (sqflite), remote (API) or remote + offline copy.
+  DI, database table, API url and the home screen are wired automatically.
