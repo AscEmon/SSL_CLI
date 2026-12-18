@@ -14,6 +14,14 @@ class HelpCommand implements ICommand {
       'Create a module with predefined code based on the repository pattern.',
     );
     printFormattedHelp(
+      'lean : ssl_cli create <name>  -> 5',
+      'Lean Clean Architecture + Bloc: only core (DI, errors, ApiClient, sqflite, validators) and no extras. Run inside a project made with flutter create.',
+    );
+    printFormattedHelp(
+      'lean module : ssl_cli module <name>  -> 4',
+      'Lean feature with CRUD, search, Bloc, page and Bloc test. Choose data: 1 local (sqflite), 2 remote (API), 3 remote + offline copy. Wires DI, table, API url and home screen automatically.',
+    );
+    printFormattedHelp(
       'generate : ssl_cli generate k_assets.dart',
       'Generate image and SVG path in utils/k_assets.dart file automatically based on your assets folder.',
     );

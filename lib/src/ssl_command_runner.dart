@@ -11,6 +11,7 @@ import 'command/asset_generation_command.dart';
 import 'command/create_command.dart';
 import 'command/help_command.dart';
 import 'command/i_command.dart';
+import 'lean_module_creators/file/lean_module_templates.dart';
 
 class SSLCommandRunner with SentApkTelegramMixin {
   Future<void> run(List<String> arguments) async {
@@ -146,10 +147,21 @@ class SSLCommandRunner with SentApkTelegramMixin {
         }
       }
 
+      // Lean Clean Architecture: ask where the data comes from
+      LeanDataMode? dataMode;
+      if (modulePattern == "4") {
+        dataMode = LeanDataMode.fromAnswer(dataSourceBoard());
+        if (dataMode == null) {
+          "Please enter 1, 2 or 3.".printWithColor(status: PrintType.error);
+          return null;
+        }
+      }
+
       return CreateCommand(
         moduleName: arguments.last,
         modulePattern: modulePattern,
         stateManagement: stateManagement,
+        dataMode: dataMode,
       );
     }
     return null;
@@ -313,6 +325,7 @@ String? formatBoard() {
      2 for Repository
      3 for Bloc Pattern 
      4 for Clean Architecture (recommended)    
+     5 for Lean Clean Architecture + Bloc (small apps, tests, exams)
 \n''';
 
   stderr.write(content);
@@ -328,6 +341,7 @@ String? formatModuleBoard() {
      1 for Bloc pattern 
      2 for Others
      3 for Clean Architecture
+     4 for Lean Clean Architecture + Bloc (project made with option 5)
 \n''';
 
   stderr.write(content);
@@ -342,6 +356,21 @@ String? stateManagementBoard() {
      Please select state management
      1 for Riverpod 
      2 for Bloc
+\n''';
+
+  stderr.write(content);
+
+  final answer = stdin.readLineSync();
+
+  return answer;
+}
+
+String? dataSourceBoard() {
+  String content = '''
+     Where does the data come from?
+     1 for Local only (sqflite)
+     2 for Remote only (API with dio)
+     3 for Remote + offline copy (API + sqflite)
 \n''';
 
   stderr.write(content);

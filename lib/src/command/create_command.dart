@@ -19,6 +19,14 @@ import '../mvc_structure_creators/directory/mvc_impl_directory_creator.dart';
 import '../mvc_structure_creators/file/mvc_impl_file_creator.dart';
 import '../mvc_structure_creators/mvc_impl_ssl_creator.dart';
 import 'i_command.dart';
+import '../lean_module_creators/directory/lean_module_impl_directory_creator.dart';
+import '../lean_module_creators/file/lean_module_impl_file_creator.dart';
+import '../lean_module_creators/file/lean_module_templates.dart';
+import '../lean_module_creators/lean_module_impl_ssl_creator.dart';
+import '../lean_structure_creators/directory/lean_impl_directory_creator.dart';
+import '../lean_structure_creators/file/lean_impl_file_creator.dart';
+import '../lean_structure_creators/lean_impl_ssl_creator.dart';
+import '../../utils/lean_names.dart';
 
 class CreateCommand implements ICommand {
   String? projectName;
@@ -26,15 +34,37 @@ class CreateCommand implements ICommand {
   String? modulePattern;
   String? moduleName;
   String? stateManagement;
+  LeanDataMode? dataMode;
   CreateCommand({
     this.projectName,
     this.patternNumber,
     this.moduleName,
     this.modulePattern,
     this.stateManagement,
+    this.dataMode,
   });
   @override
   Future<void> execute() async {
+    // Lean Clean Architecture project (create -> 5)
+    if (projectName != null && patternNumber == "5") {
+      final directoryCreator = LeanImplDirectoryCreator(projectName!);
+      final fileCreator = LeanImplFileCreator(directoryCreator, projectName!);
+      return LeanImplSSLCreator(
+        directoryCreator: directoryCreator,
+        fileCreator: fileCreator,
+      ).create();
+    }
+    // Lean Clean Architecture feature (module -> 4)
+    if (moduleName != null && modulePattern == "4" && dataMode != null) {
+      final names = LeanNames(moduleName!);
+      final directoryCreator = LeanModuleImplDirectoryCreator(names, dataMode!);
+      final fileCreator =
+          LeanModuleImplFileCreator(directoryCreator, names, dataMode!);
+      return LeanModuleImplSSLCreator(
+        directoryCreator: directoryCreator,
+        fileCreator: fileCreator,
+      ).create();
+    }
     if (projectName != null && patternNumber != null && patternNumber == "1") {
       final directoryCreator = MvcImplDirectoryCreator(projectName!);
       final fileCreator = MvcImplFileCreator(directoryCreator, projectName!);
